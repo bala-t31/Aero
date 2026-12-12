@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Aero</string>
+    <string name="widget_description">The weather where you are: now, the next hours and the coming days</string>
+</resources>
