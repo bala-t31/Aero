@@ -11,3 +11,7 @@
 keystore.properties
 *.jks
 *.keystore
+
+# Local-only signing files
+Signing (private)/
+_to_delete/
