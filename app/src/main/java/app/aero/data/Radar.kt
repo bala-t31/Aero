@@ -13,7 +13,8 @@ import java.net.URL
 
 /**
  * Rain radar from RainViewer's free public API (past ~2 hours, max zoom 7, one colour scheme),
- * drawn over CARTO basemap tiles (© OpenStreetMap contributors © CARTO). Both are credited on the map.
+ * drawn over OpenStreetMap tiles (© OpenStreetMap contributors). Both are credited on the map.
+ * OSM tiles are fetched one view at a time (no bulk prefetch) with an identifying User-Agent, per the OSM tile policy.
  */
 class Radar {
     data class Frame(val time: Long, val path: String)
@@ -36,11 +37,8 @@ class Radar {
         Frames(host, list.takeLast(MAX_FRAMES))
     }
 
-    fun baseUrl(z: Int, x: Int, y: Int, dark: Boolean): String {
-        val style = if (dark) "dark_all" else "light_all"
-        val sub = "abcd"[(x + y) and 3]
-        return "https://$sub.basemaps.cartocdn.com/$style/$z/$x/$y@2x.png"
-    }
+    /** OpenStreetMap standard tile (256 px). Dark mode is a colour filter applied when drawing. */
+    fun baseUrl(z: Int, x: Int, y: Int): String = "https://tile.openstreetmap.org/$z/$x/$y.png"
 
     /** 512 px tiles, Universal Blue palette (2), smoothed, snow shown separately. */
     fun radarUrl(host: String, frame: Frame, z: Int, x: Int, y: Int) = "$host${frame.path}/512/$z/$x/$y/2/1_1.png"
@@ -56,7 +54,7 @@ class Radar {
                     val conn = URL(url).openConnection() as HttpURLConnection
                     conn.connectTimeout = 10_000
                     conn.readTimeout = 15_000
-                    conn.setRequestProperty("User-Agent", "Aero-Android")
+                    conn.setRequestProperty("User-Agent", USER_AGENT)
                     try {
                         if (conn.responseCode !in 200..299) null
                         else conn.inputStream.use { BitmapFactory.decodeStream(it) }
@@ -84,5 +82,6 @@ class Radar {
         const val MIN_ZOOM = 3
         const val MAX_ZOOM = 7
         const val MAX_FRAMES = 7
+        const val USER_AGENT = "Aero/${app.aero.BuildConfig.VERSION_NAME} (Android weather app; +https://github.com/bala-t31/Aero)"
     }
 }

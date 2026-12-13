@@ -267,7 +267,7 @@ fun SettingsScreen(
                 RowDivider()
                 ActionRow("Rain radar", "RainViewer") { open(context, "https://www.rainviewer.com/") }
                 RowDivider()
-                ActionRow("Map", "© OpenStreetMap contributors © CARTO") { open(context, "https://www.openstreetmap.org/copyright") }
+                ActionRow("Map", "© OpenStreetMap contributors") { open(context, "https://www.openstreetmap.org/copyright") }
             }
         }
 

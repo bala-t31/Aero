@@ -39,6 +39,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
@@ -72,6 +74,21 @@ import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.tan
+
+/** OpenStreetMap turned into a calm dark map: inverted, greyed, with a hint of blue. */
+private val DarkMap = ColorFilter.colorMatrix(
+    ColorMatrix(
+        floatArrayOf(
+            -0.21f, -0.42f, -0.08f, 0f, 200f,
+            -0.21f, -0.42f, -0.08f, 0f, 204f,
+            -0.20f, -0.40f, -0.08f, 0f, 214f,
+            0f, 0f, 0f, 1f, 0f,
+        ),
+    ),
+)
+
+/** Light mode: softly desaturated so the radar colours stand out. */
+private val LightMap = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.35f) })
 
 /** Web-Mercator, normalised to 0..1. */
 private fun lonToX(lon: Double) = (lon + 180.0) / 360.0
@@ -129,7 +146,9 @@ fun MapScreen(container: AppContainer, settings: AppSettings, place: Place?) {
         val vis = visible()
         val f = frames
         val wanted = mutableListOf<String>()
-        vis.forEach { (x, y, _) -> wanted += radar.baseUrl(zoom, x, y, c.isDark) }
+        vis.forEach { (x, y, _) ->
+            for (dy in 0..1) for (dx in 0..1) wanted += radar.baseUrl(zoom + 1, x * 2 + dx, y * 2 + dy)
+        }
         if (f != null && list.isNotEmpty()) {
             val frameSet = if (playing) list else listOf(list[frameIndex])
             frameSet.forEach { fr -> vis.forEach { (x, y, _) -> wanted += radar.radarUrl(f.host, fr, zoom, x, y) } }
@@ -178,11 +197,20 @@ fun MapScreen(container: AppContainer, settings: AppSettings, place: Place?) {
                 },
         ) {
             val size = androidx.compose.ui.geometry.Size(tilePx, tilePx)
+            val mapFilter = if (c.isDark) DarkMap else LightMap
             val f = frames
             val vis = visible()
             vis.forEach { (x, y, o) ->
-                tiles[radar.baseUrl(zoom, x, y, c.isDark)]?.let {
-                    drawImage(it, dstOffset = IntOffset(o.x.roundToInt(), o.y.roundToInt()), dstSize = androidx.compose.ui.unit.IntSize(size.width.roundToInt() + 1, size.height.roundToInt() + 1))
+                val half = tilePx / 2
+                for (dy in 0..1) for (dx in 0..1) {
+                    tiles[radar.baseUrl(zoom + 1, x * 2 + dx, y * 2 + dy)]?.let {
+                        drawImage(
+                            it,
+                            dstOffset = IntOffset((o.x + dx * half).roundToInt(), (o.y + dy * half).roundToInt()),
+                            dstSize = IntSize(half.roundToInt() + 1, half.roundToInt() + 1),
+                            colorFilter = mapFilter,
+                        )
+                    }
                 }
             }
             if (f != null && list.isNotEmpty()) {
@@ -291,7 +319,7 @@ fun MapScreen(container: AppContainer, settings: AppSettings, place: Place?) {
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                "Past 1 hour · Radar © RainViewer · Map © OpenStreetMap contributors © CARTO",
+                "Past 1 hour · Radar © RainViewer · Map © OpenStreetMap contributors",
                 style = AeroType.caption.copy(fontSize = 10.sp, lineHeight = 13.sp),
                 color = c.textTertiary,
             )
