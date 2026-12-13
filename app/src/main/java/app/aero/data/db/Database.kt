@@ -56,7 +56,7 @@ interface DayDao {
     suspend fun wettest(place: String): DayRecord?
 }
 
-@Database(entities = [DayRecord::class], version = 1, exportSchema = true)
+@Database(entities = [DayRecord::class], version = 1, exportSchema = false)
 abstract class AeroDatabase : RoomDatabase() {
     abstract fun days(): DayDao
 
