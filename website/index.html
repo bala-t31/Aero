@@ -2,515 +2,93 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aero — The sky, beautifully</title>
-<meta name="claude:search" content="Product landing page for Aero, a free Android weather app. Dark glassy design with a living animated sky (rain on glass), a phone mock-up of the weather screen, a feature grid with rain-in-2-hours bars, an hourly temperature curve, air quality, radar and a weather diary calendar, download steps and a developer credit.">
-<meta name="description" content="Aero is a free, premium weather app for Android. Rain in the next 2 hours, a living sky, air quality, rain radar and a quiet weather diary. No ads. No account. Ever.">
-<meta name="theme-color" content="#0b1630">
-<meta property="og:title" content="Aero — The sky, beautifully">
-<meta property="og:description" content="A free, premium weather app for Android. Rain in the next 2 hours, a living sky, air quality and radar.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%233D7BE0'/%3E%3Cstop offset='1' stop-color='%230E2557'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Ccircle cx='9' cy='9' r='3.4' fill='%23FFC93C'/%3E%3Cpath fill='%23fff' d='M8.6,19h8.6a3.1,3.1 0 0,0 0.4,-6.2a4.7,4.7 0 0,0 -9,-1.1a3.7,3.7 0 0,0 0,7.3z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#05070d; --card:#10131b; --line:rgba(255,255,255,.08);
-  --t1:#f5f5f7; --t2:#8e95a3; --t3:#4a4f5c;
-  --blue:#0a84ff; --blue2:#4fa3ff; --sun:#ffc93c; --mint:#30d158; --amber:#ff9f0a; --red:#ff453a;
-  --glass:rgba(30,36,50,.5); --glass-stroke:rgba(255,255,255,.16);
-  --spring:cubic-bezier(.34,1.32,.5,1); --smooth:cubic-bezier(.22,1,.36,1);
-  --r:28px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--t1);font-family:Inter,system-ui,-apple-system,sans-serif;
-  font-feature-settings:"tnum","ss01","cv11";-webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:-.011em}
-a{color:inherit;text-decoration:none}
-img,svg{display:block}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-
-/* Living sky behind everything */
-.sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#0b1a3f 0%,#122a5c 38%,#05070d 85%)}
-.sky canvas{position:absolute;inset:0;width:100%;height:100%}
-.glow{position:absolute;width:70vmax;height:70vmax;right:-22vmax;top:-30vmax;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,214,140,.35),rgba(255,180,90,.08) 40%,transparent 65%);filter:blur(10px);animation:pulse 9s ease-in-out infinite alternate}
-@keyframes pulse{to{transform:scale(1.08);opacity:.8}}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-main,header,footer{position:relative;z-index:2}
-
-.glass{background:var(--glass);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
-  border:1px solid var(--glass-stroke);box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)}
-
-.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;
-  padding:7px 7px 7px 14px;border-radius:999px;width:min(720px,calc(100% - 28px))}
-.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.02em;margin-right:auto}
-.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(#3d7be0,#0e2557);display:grid;place-items:center;overflow:hidden}
-.nav a.link{padding:9px 14px;border-radius:999px;font-size:14px;color:var(--t2);font-weight:500;transition:color .25s,background .25s}
-.nav a.link:hover{color:var(--t1);background:rgba(255,255,255,.07)}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:600;font-size:15px;padding:13px 22px;
-  transition:transform .5s var(--spring),box-shadow .3s,background .3s;cursor:pointer;border:0;white-space:nowrap}
-.btn:active{transform:scale(.94);transition-duration:.12s}
-.btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 30px rgba(10,132,255,.45)}
-.btn-blue:hover{box-shadow:0 10px 44px rgba(10,132,255,.65);transform:translateY(-1px)}
-.btn-ghost{color:var(--t1)}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
-.nav .btn{padding:10px 18px;font-size:14px}
-@media(max-width:640px){.nav a.link{display:none}}
-
-.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding-top:120px;padding-bottom:60px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;font-size:13px;font-weight:500;color:#c9d2e3}
-.eyebrow b{background:rgba(255,201,60,.2);color:var(--sun);padding:3px 9px;border-radius:999px;font-weight:600}
-h1{font-size:clamp(50px,7.6vw,100px);line-height:.96;letter-spacing:-.055em;font-weight:800;margin:22px 0 22px}
-.grad{background:linear-gradient(100deg,#fff 0%,#cfe5ff 30%,var(--blue2) 60%,var(--sun) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  background-size:200% 100%;animation:shine 8s ease-in-out infinite alternate}
-@keyframes shine{to{background-position:100% 0}}
-.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#aab3c4;max-width:520px;letter-spacing:-.015em}
-.lede strong{color:var(--t1);font-weight:600}
-.cta{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap}
-.meta{margin-top:18px;font-size:13px;color:#7a8396;display:flex;gap:16px;flex-wrap:wrap}
-.meta span::before{content:"✓ ";color:var(--blue2)}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:110px}.stage{order:2}}
-
-/* ---------- Phone ---------- */
-.stage{display:grid;place-items:center;perspective:1400px}
-.phone{width:320px;height:660px;border-radius:52px;background:#050506;border:1px solid #2a2a2e;padding:12px;position:relative;
-  box-shadow:0 60px 120px rgba(10,132,255,.25),0 30px 60px rgba(0,0,0,.6),inset 0 0 0 2px #111;transform:rotateY(-10deg) rotateX(4deg);transition:transform 1s var(--smooth)}
-.phone:hover{transform:rotateY(0) rotateX(0)}
-.screen{width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative;padding:44px 14px 0;
-  background:linear-gradient(180deg,#4a5b71 0%,#7d8da1 100%)}
-.screen canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.screen>*:not(canvas){position:relative;z-index:1}
-.notch{position:absolute!important;top:12px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000;z-index:3!important}
-.place{text-align:left;font-size:19px;font-weight:700;letter-spacing:-.02em;margin-left:4px;text-shadow:0 2px 12px rgba(0,0,0,.2)}
-.place small{display:block;font-size:10px;font-weight:500;opacity:.8}
-.now{text-align:center;margin:8px 0 8px}
-.now .lbl{font-size:8px;letter-spacing:.16em;opacity:.85;font-weight:600}
-.now .t{font-size:84px;font-weight:200;letter-spacing:-.06em;line-height:.95;text-shadow:0 4px 24px rgba(0,0,0,.18);padding-left:14px}
-.now .c{font-size:16px;font-weight:600}
-.now .hl{font-size:11px;opacity:.9;margin-top:2px}
-.pcard{background:rgba(30,34,44,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:11px 12px;margin-bottom:8px}
-.pcard .h{font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
-.nc{display:flex;align-items:flex-end;gap:4px;height:40px;margin-top:8px}
-.nc i{flex:1;border-radius:5px;background:var(--blue2);height:0;transition:height 1s var(--spring)}
-.nc-l{display:flex;justify-content:space-between;font-size:8px;color:#c4ccda;margin-top:4px}
-.hrs{display:flex;justify-content:space-between;margin-top:6px}
-.hrs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px}
-.hrs b{font-size:11px;font-weight:600}
-.tabbar{position:absolute!important;left:12px;right:12px;bottom:14px;display:flex;gap:8px;align-items:center}
-.tabs{flex:1;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:space-around;padding:0 6px;position:relative}
-.tab{font-size:8px;color:var(--t1);display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600;z-index:1}
-.tab.on{color:var(--blue2)}
-.pill{position:absolute;left:6px;top:5px;bottom:5px;width:24%;border-radius:999px;background:rgba(255,255,255,.16)}
-.side{width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
-
-/* ---------- Sections ---------- */
-section{padding:110px 0}
-.kicker{font-size:13px;letter-spacing:.16em;color:var(--blue2);font-weight:700;text-transform:uppercase}
-h2{font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:14px 0 18px;max-width:840px}
-.sec-lede{font-size:19px;color:var(--t2);line-height:1.5;max-width:640px}
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:54px}
-.tile{background:linear-gradient(180deg,rgba(20,24,34,.92),rgba(10,12,18,.92));border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;min-height:240px}
-.tile h3{font-size:22px;letter-spacing:-.03em;font-weight:700;margin-bottom:8px}
-.tile p{color:var(--t2);font-size:15px;line-height:1.5;max-width:440px}
-.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
-@media(max-width:900px){.s2,.s3,.s4{grid-column:span 6}}
-.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
-
-.curve{margin-top:22px;position:relative}
-.curve svg path.line{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2s var(--smooth)}
-.in .curve svg path.line{stroke-dashoffset:0}
-.scrub{position:absolute;top:0;bottom:22px;width:2px;background:rgba(255,255,255,.4);left:30%;transition:left 1.4s var(--smooth)}
-.scrub::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;left:-5px;top:var(--y,40%);box-shadow:0 0 0 3px rgba(255,201,60,.6)}
-.hint{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:999px;font-size:13px;color:#c9d2e3}
-
-.aqi{display:flex;align-items:flex-end;gap:12px;margin-top:20px}
-.aqi .n{font-size:58px;font-weight:800;letter-spacing:-.05em;line-height:1}
-.aqi .b{padding-bottom:8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px}
-.meter{height:8px;border-radius:9px;margin-top:16px;position:relative;background:linear-gradient(90deg,#34c759,#ffcc00,#ff9500,#ff3b30,#af52de,#8e1b3a)}
-.meter i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);left:0;transition:left 1.6s var(--smooth);box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.in .meter i{left:var(--x)}
-
-.radar{margin-top:20px;height:170px;border-radius:20px;overflow:hidden;position:relative;background:#0d1117}
-.radar canvas{width:100%;height:100%}
-
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:22px}
-.cal i{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:600;color:rgba(255,255,255,.85);transform:scale(.5);opacity:0;transition:transform .6s var(--spring),opacity .4s}
-.in .cal i{transform:scale(1);opacity:1}
-
-.advice{display:flex;flex-direction:column;gap:10px;margin-top:20px}
-.advice div{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;font-size:14px;font-weight:500}
-
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
-.step{background:rgba(16,19,27,.92);border:1px solid var(--line);border-radius:var(--r);padding:26px}
-.step em{font-style:normal;width:34px;height:34px;border-radius:50%;background:rgba(10,132,255,.18);color:var(--blue2);display:grid;place-items:center;font-weight:700;margin-bottom:16px}
-.step h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
-.step p{color:var(--t2);font-size:15px;line-height:1.5}
-@media(max-width:800px){.steps{grid-template-columns:1fr}}
-
-.dev{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:40px;padding:26px;border-radius:var(--r)}
-.dev img{width:84px;height:84px;border-radius:50%;border:2px solid var(--blue);padding:3px;object-fit:cover}
-.ig{background:linear-gradient(90deg,#833ab4,#e1306c,#f77737);color:#fff}
-
-.final{text-align:center;padding:140px 0}
-.final h2{margin:14px auto 18px}
-.final .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--t3);font-size:13px;background:var(--bg)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--t2)}
-
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--smooth),transform .9s var(--smooth)}
-.rv.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aero: Know the sky before you step out</title>
+<meta name="description" content="Aero is a free Android weather app that tells you when the rain starts, how the air is, and what to take with you.">
+<link rel="canonical" href="https://getaeroapp.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getaeroapp.netlify.app/">
+<meta property="og:title" content="Aero: Know the sky before you step out">
+<meta property="og:description" content="A free Android weather app that tells you when the rain starts and what to take with you.">
+<meta property="og:image" content="https://getaeroapp.netlify.app/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="phone-app.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+<script>
+// The moving story needs WebGL and a visitor who is fine with motion. Everyone else gets the plain page.
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('live'); } catch {}
+</script>
+<script type="module" src="app.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="logo" viewBox="0 0 24 24"><circle cx="8.6" cy="8.4" r="3.4" fill="#FFC93C"/><path fill="#fff" d="M8.8,19.6h9a3.4,3.4 0 0,0 0.4,-6.8a5.1,5.1 0 0,0 -9.9,-1.2a4,4 0 0,0 0.5,8z"/></symbol>
-  <symbol id="sun" viewBox="0 0 24 24"><path d="M6.76,4.84l-1.8,-1.79 -1.41,1.41 1.79,1.79 1.42,-1.41zM4,10.5H1v2h3v-2zM13,0.55h-2V3.5h2V0.55zM20.45,4.46l-1.41,-1.41 -1.79,1.79 1.41,1.41 1.79,-1.79zM17.24,18.16l1.79,1.8 1.41,-1.41 -1.8,-1.79 -1.4,1.4zM20,10.5v2h3v-2h-3zM12,5.5c-3.31,0 -6,2.69 -6,6s2.69,6 6,6 6,-2.69 6,-6 -2.69,-6 -6,-6zM11,22.45h2V19.5h-2v2.95zM3.55,18.54l1.41,1.41 1.79,-1.8 -1.41,-1.41 -1.79,1.8z"/></symbol>
-  <symbol id="cal" viewBox="0 0 24 24"><path d="M20,3h-1V1h-2v2H7V1H5v2H4C2.9,3 2,3.9 2,5v16c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V5C22,3.9 21.1,3 20,3zM20,21H4V8h16V21z"/></symbol>
-  <symbol id="map" viewBox="0 0 24 24"><path d="M20.5,3l-0.16,0.03L15,5.1 9,3 3.36,4.9c-0.21,0.07 -0.36,0.25 -0.36,0.48V20.5c0,0.28 0.22,0.5 0.5,0.5l0.16,-0.03L9,18.9l6,2.1 5.64,-1.9c0.21,-0.07 0.36,-0.25 0.36,-0.48V3.5c0,-0.28 -0.22,-0.5 -0.5,-0.5zM15,19l-6,-2.11V5l6,2.11V19z"/></symbol>
-  <symbol id="book" viewBox="0 0 24 24"><path d="M18,2H6c-1.1,0 -2,0.9 -2,2v16c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V4c0,-1.1 -0.9,-2 -2,-2zM6,4h5v8l-2.5,-1.5L6,12V4z"/></symbol>
-  <symbol id="list" viewBox="0 0 24 24"><path d="M4,10.5c-0.83,0 -1.5,0.67 -1.5,1.5s0.67,1.5 1.5,1.5 1.5,-0.67 1.5,-1.5 -0.67,-1.5 -1.5,-1.5zM4,4.5c-0.83,0 -1.5,0.67 -1.5,1.5S3.17,7.5 4,7.5 5.5,6.83 5.5,6 4.83,4.5 4,4.5zM4,16.5c-0.83,0 -1.5,0.68 -1.5,1.5s0.68,1.5 1.5,1.5 1.5,-0.68 1.5,-1.5 -0.67,-1.5 -1.5,-1.5zM7,19h14v-2H7v2zM7,13h14v-2H7v2zM7,5v2h14V5H7z"/></symbol>
-  <symbol id="drop" viewBox="0 0 24 24"><path d="M12,2.69l5.66,5.66a8,8 0 1,1 -11.31,0z"/></symbol>
-  <symbol id="umb" viewBox="0 0 24 24"><path d="M12,2C6.5,2 2,6.5 2,12h9v7c0,0.55 -0.45,1 -1,1s-1,-0.45 -1,-1v-1H7v1c0,1.66 1.34,3 3,3s3,-1.34 3,-3v-7h9c0,-5.5 -4.5,-10 -10,-10z"/></symbol>
-  <symbol id="air" viewBox="0 0 24 24"><path d="M14.5,17c0,1.65 -1.35,3 -3,3s-3,-1.35 -3,-3h2c0,0.55 0.45,1 1,1s1,-0.45 1,-1 -0.45,-1 -1,-1H2v-2h9.5c1.65,0 3,1.35 3,3zM19,6.5C19,4.57 17.43,3 15.5,3S12,4.57 12,6.5h2c0,-0.83 0.67,-1.5 1.5,-1.5s1.5,0.67 1.5,1.5S16.33,8 15.5,8H2v2h13.5c1.93,0 3.5,-1.57 3.5,-3.5zM18.5,11H2v2h16.5c0.83,0 1.5,0.67 1.5,1.5S19.33,16 18.5,16v2c1.93,0 3.5,-1.57 3.5,-3.5S20.43,11 18.5,11z"/></symbol>
-  <symbol id="bell" viewBox="0 0 24 24"><path d="M12,22c1.1,0 2,-0.9 2,-2h-4c0,1.1 0.89,2 2,2zM18,16v-5c0,-3.07 -1.64,-5.64 -4.5,-6.32V4c0,-0.83 -0.67,-1.5 -1.5,-1.5s-1.5,0.67 -1.5,1.5v0.68C7.63,5.36 6,7.92 6,11v5l-2,2v1h16v-1l-2,-2z"/></symbol>
-  <symbol id="clock" viewBox="0 0 24 24"><path d="M11.99,2C6.47,2 2,6.48 2,12s4.47,10 9.99,10C17.52,22 22,17.52 22,12S17.52,2 11.99,2zM12,20c-4.42,0 -8,-3.58 -8,-8s3.58,-8 8,-8 8,3.58 8,8 -3.58,8 -8,8zM12.5,7H11v6l5.25,3.15 0.75,-1.23 -4.5,-2.67z"/></symbol>
-  <symbol id="shield" viewBox="0 0 24 24"><path d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></symbol>
-  <symbol id="rain" viewBox="0 0 24 24"><path fill="#DDE4EE" d="M6.5,15h11a4,4 0 0,0 0.5,-7.97a6,6 0 0,0 -11.6,-1.4a4.7,4.7 0 0,0 0.1,9.37z"/><path stroke="#4FA3FF" stroke-width="1.7" stroke-linecap="round" d="M8.4,17.8l-1.1,3.4M12.4,17.8l-1.1,3.4M16.4,17.8l-1.1,3.4"/></symbol>
-  <symbol id="cloudsun" viewBox="0 0 24 24"><circle cx="8.6" cy="8.4" r="3.1" fill="#FFC93C"/><path fill="#DDE4EE" d="M10.1,20.2h8.6a3.1,3.1 0 0,0 0.4,-6.2a4.7,4.7 0 0,0 -9,-1.1a3.7,3.7 0 0,0 0,7.3z"/></symbol>
-  <symbol id="clear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="#FFC93C"/></symbol>
-</svg>
-
-<div class="sky"><canvas id="skyCanvas"></canvas><div class="glow"></div></div>
-<div class="grain"></div>
-
-<header class="nav glass">
-  <a class="logo" href="#"><i><svg width="26" height="26"><use href="#logo"/></svg></i>Aero</a>
-  <a class="link" href="#features">Features</a>
-  <a class="link" href="#diary">Diary</a>
-  <a class="link" href="#download">Download</a>
-  <a class="btn btn-blue" href="https://github.com/bala-t31/Aero/releases/latest/download/Aero.apk">Get Aero</a>
+<a class="skip" href="#get">Skip to download</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top glass">
+  <a class="brand" href="#hero"><img src="img/logo.svg" alt="" width="28" height="28">Aero</a>
+  <nav aria-label="Page sections"><a href="#hours">Today</a><a href="#radar">Radar</a><a href="#air">Air</a><a href="#phone">Features</a></nav>
+  <div class="gets"><a class="cta quiet" href="https://balaapps.netlify.app">All apps</a><a class="cta" href="#get">Get Aero</a></div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <a class="eyebrow glass rv" href="#download"><b>Free</b> No ads · No account · Android 8+</a>
-      <h1 class="rv d1">The sky,<br><span class="grad">beautifully.</span></h1>
-      <p class="lede rv d2">Aero tells you <strong>exactly when the rain starts</strong>, whether to grab an umbrella, a mask or sunscreen — on a living sky where rain beads on the glass. Air quality, radar and a quiet weather diary, in the same design as Volta and Flux.</p>
-      <div class="cta rv d2">
-        <a class="btn btn-blue" href="https://github.com/bala-t31/Aero/releases/latest/download/Aero.apk"><svg width="20" height="20"><use href="#logo"/></svg>Download Aero (APK)</a>
-        <a class="btn btn-ghost glass" href="#features">See what it does</a>
-      </div>
-      <div class="meta rv d2"><span>Free forever</span><span>Updates itself</span><span>Location stays on your phone</span></div>
-    </div>
-
-    <div class="stage rv d2">
-      <div class="phone">
-        <div class="screen" id="screen">
-          <canvas id="phoneCanvas"></canvas>
-          <div class="notch"></div>
-          <div class="place">Kolkata<small>My location</small></div>
-          <div class="now">
-            <div class="lbl">NOW</div>
-            <div class="t"><span id="heroTemp">27</span>°</div>
-            <div class="c">Light rain</div>
-            <div class="hl">H 31°  L 25° · Feels like 31°</div>
-          </div>
-          <div class="pcard"><div class="h"><svg width="13" height="13" fill="#4fa3ff"><use href="#umb"/></svg>Umbrella — rain within the hour</div></div>
-          <div class="pcard">
-            <div class="h"><svg width="12" height="12" fill="#4fa3ff"><use href="#drop"/></svg>Rain easing by 4:45 PM</div>
-            <div class="nc" id="nc"></div>
-            <div class="nc-l"><span>Now</span><span>30m</span><span>1h</span><span>1h 30m</span><span>2h</span></div>
-          </div>
-          <div class="pcard">
-            <div class="h">Next 24 hours</div>
-            <div class="hrs">
-              <div>Now<svg width="20" height="20"><use href="#rain"/></svg><b>27°</b></div>
-              <div>6 PM<svg width="20" height="20"><use href="#rain"/></svg><b>26°</b></div>
-              <div>9 PM<svg width="20" height="20"><use href="#cloudsun"/></svg><b>25°</b></div>
-              <div>12 AM<svg width="20" height="20"><use href="#cloudsun"/></svg><b>25°</b></div>
-              <div>3 AM<svg width="20" height="20"><use href="#cloudsun"/></svg><b>24°</b></div>
-            </div>
-          </div>
-          <div class="pcard" style="display:flex;align-items:center;justify-content:space-between">
-            <div><div class="h">Air quality</div><div style="font-size:9px;color:#c4ccda;margin-top:2px">Moderate · PM2.5 38 µg/m³</div></div>
-            <div style="font-size:24px;font-weight:700;letter-spacing:-.04em">74</div>
-          </div>
-          <div class="tabbar">
-            <div class="tabs glass"><div class="pill"></div>
-              <div class="tab on"><svg width="15" height="15" fill="currentColor"><use href="#sun"/></svg>Now</div>
-              <div class="tab"><svg width="15" height="15" fill="currentColor"><use href="#cal"/></svg>10-Day</div>
-              <div class="tab"><svg width="15" height="15" fill="currentColor"><use href="#map"/></svg>Radar</div>
-              <div class="tab"><svg width="15" height="15" fill="currentColor"><use href="#book"/></svg>Diary</div>
-            </div>
-            <div class="side glass"><svg width="18" height="18" fill="#fff"><use href="#list"/></svg></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section id="features">
-    <div class="wrap">
-      <div class="kicker rv">Features</div>
-      <h2 class="rv d1">Not just the forecast. <span class="grad">What it means for you.</span></h2>
-      <p class="sec-lede rv d2">Most weather apps show numbers. Aero tells you what to do with them — and makes checking the sky feel good.</p>
-
-      <div class="bento">
-        <div class="tile s4 rv">
-          <div class="ic" style="background:rgba(79,163,255,.16)"><svg width="22" height="22" fill="#4fa3ff"><use href="#sun"/></svg></div>
-          <h3>Drag through the next 24 hours</h3>
-          <p>Slide a finger along the curve and feel a crisp tick at every hour. The temperature, the sky and the background follow along.</p>
-          <div class="curve">
-            <svg viewBox="0 0 600 150" width="100%" height="150" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#9be06a"/><stop offset=".45" stop-color="#ffd54a"/><stop offset=".7" stop-color="#ffa043"/><stop offset="1" stop-color="#63ddc0"/></linearGradient>
-                <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,160,67,.28)"/><stop offset="1" stop-color="rgba(255,160,67,0)"/></linearGradient>
-              </defs>
-              <path d="M0,100 C60,96 90,80 150,62 C210,44 240,30 300,34 C360,38 390,60 450,80 C510,100 540,104 600,106 L600,128 L0,128 Z" fill="url(#fill)"/>
-              <path class="line" d="M0,100 C60,96 90,80 150,62 C210,44 240,30 300,34 C360,38 390,60 450,80 C510,100 540,104 600,106" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/>
-              <g fill="#4fa3ff" opacity=".7"><rect x="395" y="134" width="6" height="16" rx="3"/><rect x="420" y="128" width="6" height="22" rx="3"/><rect x="445" y="138" width="6" height="12" rx="3"/></g>
-            </svg>
-            <div class="scrub" id="scrub"></div>
-          </div>
-          <div class="hint glass" id="hintText">2 PM · 32° · Partly cloudy</div>
-        </div>
-        <div class="tile s2 rv d1">
-          <div class="ic" style="background:rgba(79,163,255,.16)"><svg width="22" height="22" fill="#4fa3ff"><use href="#drop"/></svg></div>
-          <h3>Rain in the next 2 hours</h3>
-          <p>"Rain starting in ~20 min." "Heavy rain easing by 4:45." Fifteen-minute bars so you know when to step out.</p>
-          <div class="nc" id="nc2" style="height:70px;margin-top:22px"></div>
-        </div>
-
-        <div class="tile s3 rv">
-          <div class="ic" style="background:rgba(255,149,0,.16)"><svg width="22" height="22" fill="#ff9f0a"><use href="#air"/></svg></div>
-          <h3>Air quality, up front</h3>
-          <p>AQI with PM2.5, PM10, NO₂ and ozone, the next 24 hours, and plain advice — "wear a mask today".</p>
-          <div class="aqi"><div class="n">162</div><div class="b"><span style="width:10px;height:10px;border-radius:50%;background:#ff3b30;display:inline-block"></span>Unhealthy</div></div>
-          <div class="meter" style="--x:54%"><i></i></div>
-        </div>
-        <div class="tile s3 rv d1">
-          <div class="ic" style="background:rgba(255,201,60,.16)"><svg width="22" height="22" fill="#ffc93c"><use href="#umb"/></svg></div>
-          <h3>One line of advice</h3>
-          <p>Umbrella, mask, sunscreen, heat or wind — Aero sums up your day in a single line.</p>
-          <div class="advice">
-            <div class="glass"><svg width="16" height="16" fill="#4fa3ff"><use href="#umb"/></svg>Umbrella after 5 PM</div>
-            <div class="glass"><svg width="16" height="16" fill="#ff9f0a"><use href="#air"/></svg>Mask today · AQI 162</div>
-            <div class="glass"><svg width="16" height="16" fill="#ffc93c"><use href="#sun"/></svg>Sunscreen · UV 9</div>
-          </div>
-        </div>
-
-        <div class="tile s4 rv">
-          <div class="ic" style="background:rgba(48,209,88,.16)"><svg width="22" height="22" fill="#30d158"><use href="#map"/></svg></div>
-          <h3>Live rain radar</h3>
-          <p>Watch the last hour of rain sweep across your region. Play it, scrub it, pinch to zoom.</p>
-          <div class="radar"><canvas id="radarCanvas"></canvas></div>
-        </div>
-        <div class="tile s2 rv d1" id="diary">
-          <div class="ic" style="background:rgba(191,90,242,.16)"><svg width="22" height="22" fill="#bf5af2"><use href="#book"/></svg></div>
-          <h3>A quiet weather diary</h3>
-          <p>Aero remembers every day — with a year of history from day one. "3° warmer than this day last year."</p>
-          <div class="cal" id="diaryCal"></div>
-        </div>
-
-        <div class="tile s2 rv">
-          <div class="ic" style="background:rgba(255,69,58,.16)"><svg width="22" height="22" fill="#ff453a"><use href="#bell"/></svg></div>
-          <h3>Alerts that don't nag</h3>
-          <p>Rain soon, heavy rain, storms, heat, bad air, a morning summary. Each has its own switch.</p>
-        </div>
-        <div class="tile s2 rv d1">
-          <div class="ic" style="background:rgba(10,132,255,.16)"><svg width="22" height="22" fill="#4fa3ff"><use href="#list"/></svg></div>
-          <h3>Places & widgets</h3>
-          <p>Your location plus saved cities — swipe between them. A sky-coloured widget in three sizes.</p>
-        </div>
-        <div class="tile s2 rv d2">
-          <div class="ic" style="background:rgba(255,255,255,.08)"><svg width="22" height="22" fill="#f5f5f7"><use href="#clock"/></svg></div>
-          <h3>Standby clock</h3>
-          <p>A calm bedside display: a big clock, the weather and what's next. Sun & moon arc included.</p>
-        </div>
-
-        <div class="tile s6 rv">
-          <div class="ic" style="background:rgba(255,255,255,.08)"><svg width="22" height="22" fill="#f5f5f7"><use href="#shield"/></svg></div>
-          <h3>Free. Private. Yours.</h3>
-          <p style="max-width:780px">No account, no ads, no tracking. Your location is only used to ask for the forecast. Back up your places and diary to Google Drive, and restore them on a new phone. Weather by Open-Meteo, radar by RainViewer.</p>
-        </div>
-      </div>
+  <section id="hero" class="scene">
+    <div class="words">
+      <h1>Know the sky <em>before you step out.</em></h1>
+      <p>When the rain starts, how the air is, and what to take with you.</p>
+      <p class="acts"><a class="cta big" href="https://github.com/bala-t31/Aero/releases/latest/download/Aero.apk">Download Aero</a><span>Free. Android 8 or later.</span></p>
     </div>
   </section>
-
-  <section id="download">
-    <div class="wrap">
-      <div class="kicker rv">Get Aero</div>
-      <h2 class="rv d1">Three steps. <span class="grad">Then just look up.</span></h2>
-      <div class="steps">
-        <div class="step rv"><em>1</em><h3>Download the APK</h3><p>Tap the button below on your Android phone. If asked, allow your browser to install apps.</p></div>
-        <div class="step rv d1"><em>2</em><h3>Use your location</h3><p>Approximate is enough — or just pick a city. Aero fills in a year of weather history for your diary.</p></div>
-        <div class="step rv d2"><em>3</em><h3>Add the widget</h3><p>Long-press your home screen and add Aero. New versions pop up and install themselves.</p></div>
-      </div>
-      <div class="dev glass rv">
-        <img src="developer.webp" alt="Tanmoy, developer of Aero" width="84" height="84">
-        <div style="flex:1;min-width:220px">
-          <div style="color:var(--t2);font-size:14px">Made with ♥ by</div>
-          <div style="font-size:24px;font-weight:700;letter-spacing:-.03em">Tanmoy <span style="color:var(--t2);font-size:15px;font-weight:500">@bala_t31</span></div>
-          <div style="color:var(--t2);font-size:14px;margin-top:4px">Also made <a href="https://getvolta.netlify.app" style="color:var(--blue2)">Volta</a> and <a href="https://getfluxapp.netlify.app" style="color:var(--blue2)">Flux</a>. Found a bug or have an idea? I read every message.</div>
-        </div>
-        <a class="btn ig" href="https://www.instagram.com/bala_t31/">Feedback on Instagram</a>
-      </div>
-    </div>
+  <section id="sky" class="scene">
+    <div class="words"><h2>One line tells you <em>what to do.</em></h2><p>Umbrella, mask or sunscreen. Aero reads the forecast and says it plainly.</p><div id="kinds" class="pick live-only" role="group" aria-label="Weather"></div><p class="say live-only" id="say" aria-live="polite"></p></div>
   </section>
-
-  <section class="final">
-    <div class="wrap">
-      <div class="kicker rv">Free forever</div>
-      <h2 class="rv d1">Know before<br><span class="grad">you go.</span></h2>
-      <div class="cta rv d2">
-        <a class="btn btn-blue" href="https://github.com/bala-t31/Aero/releases/latest/download/Aero.apk"><svg width="20" height="20"><use href="#logo"/></svg>Download for Android</a>
-        <a class="btn btn-ghost glass" href="https://github.com/bala-t31/Aero">Source on GitHub</a>
-      </div>
+  <section id="hours" class="scene low">
+    <input type="range" id="hour" class="live-only" min="0" max="23" value="0" aria-label="Hour of the day">
+    <div class="words"><h2>Drag through <em>your day.</em></h2><p>The next 24 hours in one line. The higher it goes, the warmer it gets.</p></div>
+    <div id="hinfo" class="chip glass live-only"></div>
+  </section>
+  <section id="radar" class="scene">
+    <div class="words"><h2>See the rain <em>coming.</em></h2><p>The radar plays back the last hour, so you can tell if it’s heading your way.</p><div class="live-only"><input type="range" id="past" class="slide2" min="0" max="60" value="60" aria-label="Radar time"><p class="tip" id="ago" style="margin-top:0"></p></div></div>
+  </section>
+  <section id="air" class="scene">
+    <div class="words"><h2>Know what <em>you’re breathing.</em></h2><p id="airname">Air quality for your area, hour by hour.</p><p id="airsay"></p><div id="airs" class="pick live-only" role="group" aria-label="Air quality index"></div></div>
+    <div id="airbig" class="live-only"><b id="airn"></b><span>US AQI</span></div>
+  </section>
+  <section id="phone" class="scene">
+    <div class="words"><h2>Try it <em>right here.</em></h2><div id="list" role="tablist" aria-label="Features"></div><p id="line"></p></div>
+    <div id="device" role="tabpanel"></div>
+  </section>
+  <section id="get" class="scene">
+    <div class="words"><h2>Free. No ads. <em>No account.</em></h2><p>Your places and diary stay on your phone.</p>
+      <p class="acts"><span class="one"><a class="cta big" href="https://github.com/bala-t31/Aero/releases/latest/download/Aero.apk">Download Aero</a><span>Android 8 or later</span></span></p>
     </div>
   </section>
 </main>
+<div id="run" aria-hidden="true"></div>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr">2026</span> Aero · Made by Tanmoy</span>
-    <span>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> · Radar by <a href="https://www.rainviewer.com/">RainViewer</a> · <a href="https://github.com/bala-t31/Aero/releases">Releases</a> · <a href="https://www.instagram.com/bala_t31/">Instagram</a></span>
+<footer class="after">
+  <h2>First time opening it</h2>
+  <ol class="cards">
+    <li><b>Download it</b><p>Open the file on your phone, and allow your browser to install apps.</p></li>
+    <li><b>Say where you are</b><p>Share your location, or just pick a city.</p></li>
+    <li><b>Add the widget</b><p>Hold down on your home screen and choose Aero. It comes in three sizes.</p></li>
+  </ol>
+  <div class="ask">
+    <details><summary>Where does the weather come from?</summary><p>The forecast, air quality and past weather come from <a href="https://open-meteo.com/">Open-Meteo</a>. The rain radar is from <a href="https://www.rainviewer.com/">RainViewer</a>, on a map from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p></details>
+    <details><summary>What happens to my location?</summary><p>Aero sends it to Open-Meteo to ask for your forecast, and loads the radar map around it. There’s no account, no ads and no tracking. If you’d rather not share it, pick a city.</p></details>
+    <details><summary>Will it keep sending notifications?</summary><p>Only the ones you choose. Rain, storms, heat, bad air and the morning summary each have their own switch.</p></details>
+    <details><summary>Are the alerts official warnings?</summary><p>No. Aero makes them from the forecast for your main place. For dangerous weather, follow your local weather service.</p></details>
+  </div>
+  <div class="fine">
+    <p class="maker"><img src="developer.webp" alt="" width="44" height="44" loading="lazy"><span>Made by Tanmoy. Found a bug or have an idea? <a href="https://www.instagram.com/bala_t31/">Tell me on Instagram</a>.</span></p>
+    <p class="flinks"><a href="https://github.com/bala-t31/Aero">GitHub</a><a href="https://github.com/bala-t31/Aero/releases/latest">What’s new</a><a href="https://balaapps.netlify.app">All my apps</a><a href="https://getvolta.netlify.app">Volta, for your battery</a><a href="https://getfluxapp.netlify.app">Flux, for data use</a></p>
+    <p>All the weather you play with here is an example.</p>
   </div>
 </footer>
-
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  // ---------- Rain on the glass (page sky and phone screen) ----------
-  function rainLayer(canvas, opts) {
-    const ctx = canvas.getContext('2d');
-    let w, h, dpr;
-    const drops = [], beads = [];
-    function size() {
-      dpr = Math.min(2, devicePixelRatio || 1);
-      w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    size(); addEventListener('resize', size);
-    for (let i = 0; i < opts.drops; i++) drops.push({x: Math.random(), y: Math.random(), s: .7 + Math.random() * .7, l: .6 + Math.random()});
-    for (let i = 0; i < opts.beads; i++) beads.push({x: Math.random(), y: Math.random(), r: 2 + Math.random() * opts.bead, slide: Math.random() < .35, v: .2 + Math.random()});
-    let last = performance.now();
-    function frame(t) {
-      const dt = Math.min(50, t - last) / 1000; last = t;
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineCap = 'round';
-      for (const d of drops) {
-        d.y += dt * 1.4 * d.s; if (d.y > 1.1) { d.y = -0.1; d.x = Math.random(); }
-        const len = opts.len * d.l, x = d.x * w * 1.1, y = d.y * h;
-        ctx.strokeStyle = `rgba(255,255,255,${opts.alpha * (.5 + .5 * d.l)})`;
-        ctx.lineWidth = 1.1 * d.s;
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - len * .18, y + len); ctx.stroke();
-      }
-      for (const b of beads) {
-        if (b.slide) { b.y += dt * .03 * b.v; if (b.y > 1.05) { b.y = -0.05; b.x = Math.random(); } }
-        const x = b.x * w, y = b.y * h;
-        ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.beginPath(); ctx.arc(x, y, b.r, 0, 7); ctx.fill();
-        ctx.fillStyle = 'rgba(0,0,0,.07)'; ctx.beginPath(); ctx.arc(x, y + b.r * .12, b.r * .92, 0, 7); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(x - b.r * .35, y - b.r * .38, b.r * .28, 0, 7); ctx.fill();
-      }
-      requestAnimationFrame(frame);
-    }
-    if (!reduce) requestAnimationFrame(frame);
-  }
-  rainLayer(document.getElementById('skyCanvas'), {drops: 90, beads: 26, bead: 6, len: 34, alpha: .13});
-  rainLayer(document.getElementById('phoneCanvas'), {drops: 60, beads: 14, bead: 4, len: 18, alpha: .22});
-
-  // ---------- Rain bars ----------
-  const pattern = [2.4, 2.0, 1.2, .6, .2, 0, 0, 0];
-  function bars(id, vals, delay) {
-    const el = document.getElementById(id);
-    vals.forEach((v, i) => {
-      const b = document.createElement('i');
-      const frac = v < .05 ? .06 : Math.min(1, Math.max(.12, Math.log(1 + v * 4) / Math.log(17)));
-      if (v < .05) b.style.background = 'rgba(255,255,255,.18)';
-      b.dataset.h = (frac * 100) + '%';
-      el.appendChild(b);
-    });
-    setTimeout(() => [...el.children].forEach((b, i) => setTimeout(() => b.style.height = b.dataset.h, reduce ? 0 : i * 70)), delay);
-  }
-  bars('nc', pattern, 600);
-  bars('nc2', [0, 0, .3, 1.6, 3.2, 2.2, .8, .1], 900);
-
-  // ---------- Scrubber demo ----------
-  const scrub = document.getElementById('scrub'), hint = document.getElementById('hintText');
-  const stops = [[.12, '82%', '9 AM · 27° · Mostly clear'], [.3, '42%', '12 PM · 31° · Partly cloudy'], [.5, '22%', '3 PM · 33° · Partly cloudy'], [.74, '58%', '7 PM · 29° · Showers · 60%'], [.92, '72%', '10 PM · 27° · Cloudy']];
-  let si = 0;
-  function step() {
-    const [x, y, txt] = stops[si % stops.length]; si++;
-    scrub.style.left = (x * 100) + '%'; scrub.style.setProperty('--y', y); hint.textContent = txt;
-  }
-  step(); if (!reduce) setInterval(step, 1800);
-
-  // ---------- Radar demo ----------
-  const rc = document.getElementById('radarCanvas'), rx = rc.getContext('2d');
-  function rsize() { const d = Math.min(2, devicePixelRatio || 1); rc.width = rc.clientWidth * d; rc.height = rc.clientHeight * d; rx.setTransform(d, 0, 0, d, 0, 0); }
-  rsize(); addEventListener('resize', rsize);
-  const cells = Array.from({length: 7}, () => ({x: Math.random() * .6, y: .2 + Math.random() * .6, r: 30 + Math.random() * 50, k: Math.random()}));
-  function radar(t) {
-    const w = rc.clientWidth, h = rc.clientHeight;
-    rx.fillStyle = '#0d1117'; rx.fillRect(0, 0, w, h);
-    rx.strokeStyle = 'rgba(255,255,255,.06)'; rx.lineWidth = 1;
-    for (let i = 0; i < w; i += 40) { rx.beginPath(); rx.moveTo(i, 0); rx.lineTo(i + 30, h); rx.stroke(); }
-    rx.strokeStyle = 'rgba(255,255,255,.12)'; rx.beginPath(); rx.moveTo(0, h * .7); rx.bezierCurveTo(w * .3, h * .5, w * .5, h * .9, w, h * .6); rx.stroke();
-    const shift = ((t / 9000) % 1.4) - .3;
-    for (const c of cells) {
-      const x = (c.x + shift) * w, y = c.y * h;
-      const g = rx.createRadialGradient(x, y, 0, x, y, c.r);
-      g.addColorStop(0, c.k > .7 ? 'rgba(255,225,77,.9)' : 'rgba(31,160,216,.85)');
-      g.addColorStop(.45, 'rgba(19,85,180,.55)');
-      g.addColorStop(1, 'rgba(155,231,245,0)');
-      rx.fillStyle = g; rx.beginPath(); rx.arc(x, y, c.r, 0, 7); rx.fill();
-    }
-    rx.fillStyle = '#0a84ff'; rx.beginPath(); rx.arc(w * .55, h * .5, 6, 0, 7); rx.fill();
-    rx.strokeStyle = '#fff'; rx.lineWidth = 2; rx.stroke();
-    if (!reduce) requestAnimationFrame(radar);
-  }
-  requestAnimationFrame(radar);
-
-  // ---------- Diary calendar ----------
-  const cal = document.getElementById("diaryCal");
-  function tc(c) {
-    const s = [[18, [155, 224, 106]], [24, [255, 213, 74]], [30, [255, 160, 67]], [36, [255, 94, 87]]];
-    for (let i = 0; i < s.length - 1; i++) if (c <= s[i + 1][0]) { const f = Math.max(0, (c - s[i][0]) / (s[i + 1][0] - s[i][0])); return s[i][1].map((v, k) => Math.round(v + (s[i + 1][1][k] - v) * f)); }
-    return s[s.length - 1][1];
-  }
-  for (let d = 1; d <= 28; d++) {
-    const t = 26 + Math.sin(d / 4) * 4 + Math.random() * 2;
-    const [r, g, b] = tc(t);
-    const el = document.createElement('i');
-    el.style.background = `rgba(${r},${g},${b},.32)`;
-    el.textContent = Math.round(t) + '°';
-    el.style.transitionDelay = (d * 22) + 'ms';
-    cal.appendChild(el);
-  }
-
-  // Hero temperature count-up.
-  const ht = document.getElementById('heroTemp');
-  if (!reduce) { let v = 18; const iv = setInterval(() => { v++; ht.textContent = v; if (v >= 27) clearInterval(iv); }, 70); }
-
-  // Reveal on scroll.
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add('in');
-      io.unobserve(en.target);
-    });
-  }, { threshold: .18 });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
-})();
-</script>
 </body>
 </html>
